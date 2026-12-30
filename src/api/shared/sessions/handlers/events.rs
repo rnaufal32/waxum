@@ -1226,7 +1226,14 @@ pub(super) fn event_to_json(
         }
         Event::Receipt(receipt) => {
             serde_json::json!({
-                "receipt": format!("{:?}", receipt),
+                "chat": receipt.source.chat.to_non_ad_string(),
+                "sender": receipt.source.sender.to_non_ad_string(),
+                "is_from_me": receipt.source.is_from_me,
+                "is_group": receipt.source.is_group,
+                "message_ids": receipt.message_ids.iter().map(|id| id.to_string()).collect::<Vec<_>>(),
+                "type": receipt.r#type,
+                "timestamp_ms": receipt.timestamp.as_millis(),
+                "offline": receipt.offline,
             })
         }
         Event::Presence(presence) => {
